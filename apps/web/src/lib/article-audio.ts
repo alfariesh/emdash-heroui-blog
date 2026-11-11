@@ -1,6 +1,6 @@
 /**
  * "Listen to this article": narration made by the article-audio plugin
- * (emdash-plugin-article-audio, registered in astro.config.mjs).
+ * (@brightlycms/plugin-audio, registered in astro.config.mjs).
  *
  * The plugin keeps the audio and its word timings in its own storage and
  * serves them from a public route. Pages and /api/v1 call that route
@@ -9,7 +9,7 @@
  */
 import type { ApiAudioSummary, ApiPostAudio } from "@blog/shared";
 import type { APIContext, AstroGlobal } from "astro";
-import { isNarration, type Narration } from "emdash-plugin-article-audio/client";
+import { isNarration, type Narration } from "@brightlycms/plugin-audio/client";
 import { absoluteUrl } from "./public-api";
 import { publicOrigin } from "./site-url";
 

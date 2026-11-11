@@ -2,7 +2,7 @@ import type { ApiPostAudio } from "@blog/shared";
 import { GoBackward10SecIcon, GoForward10SecIcon, HeadphonesIcon, PauseIcon, PlayIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Button, Slider, Switch } from "@heroui/react";
-import { positionAt } from "emdash-plugin-article-audio/client";
+import { positionAt } from "@brightlycms/plugin-audio/client";
 import { useEffect, useRef, useState } from "react";
 import {
 	clearHighlights,

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { positionAt, wordRanges } from "emdash-plugin-article-audio/client";
+import { positionAt, wordRanges } from "@brightlycms/plugin-audio/client";
 import { normalize, wordOffsets } from "./read-along.ts";
 
 test("page words are counted the way the narration counts them", () => {

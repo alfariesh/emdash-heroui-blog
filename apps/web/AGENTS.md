@@ -170,9 +170,9 @@ A native EmDash plugin (this site has no sandbox runner), registered in `astro.c
 - **Settings** (admin → Plugins → push-notifications): `enabled` (default on) and `expoAccessToken` (secret, only for Expo's enhanced push security; encrypted with `EMDASH_ENCRYPTION_KEY`).
 - Each batch is a subrequest: the Workers subrequest limit per invocation caps the device count (about 100 × the limit). Receipts are not fetched; tokens are pruned from the tickets only.
 
-## Article audio (`emdash-plugin-article-audio`)
+## Article audio (`@brightlycms/plugin-audio`)
 
-Native EmDash plugin from its own repository, installed from `vendor/emdash-plugin-article-audio-<version>.tgz` (a `file:` dependency) until it is on npm; registered in `astro.config.mjs` with `articleAudio()`. Rebuild and repack the plugin, then `pnpm install`, to update it here.
+Native EmDash plugin from its own repository, installed from `vendor/brightlycms-plugin-audio-<version>.tgz` (a `file:` dependency) until it is on npm; registered in `astro.config.mjs` with `articleAudio()`. Rebuild and repack the plugin, then `pnpm install`, to update it here.
 
 - The plugin stores narration in its own storage and the MP3 in the media library. `src/lib/article-audio.ts` calls its public `narration` route in-process (`handlePublicPluginApiRoute`), like `push-devices.ts`, and rewrites the audio URL onto `publicOrigin()`. `ApiPost.audio` (summary) and `GET /api/v1/posts/[slug]/audio` (`ApiPostAudio`, with timings) come from it; both types are in `packages/shared/src/api/types.ts`. `audio` is optional on `ApiPost` because cached app data predates it.
 - `ArticleAudio.tsx` renders the player from the summary (SSR, no request), and loads timings only on first play, keyed by the MP3 file name (`?file=`), so a cached response from before a regeneration is never paired with new audio.

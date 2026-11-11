@@ -57,7 +57,7 @@ After `pnpm run deploy`, check `https://your-domain/.well-known/apple-app-site-a
 
 ## Article audio ("Listen to this article")
 
-The `emdash-plugin-article-audio` plugin turns posts into narrated MP3s with ElevenLabs or Google Cloud text-to-speech, with word timestamps and `[expression tags]`. It is registered in `astro.config.mjs` and installed from `vendor/` until it is published to npm.
+The `@brightlycms/plugin-audio` plugin turns posts into narrated MP3s with ElevenLabs or Google Cloud text-to-speech, with word timestamps and `[expression tags]`. It is registered in `astro.config.mjs` and installed from `vendor/` until it is published to npm.
 
 - Admin → **Plugins** → article-audio: engine, API keys (stored encrypted), default voice and model, which collections get audio, and *Generate on publish*. **Silent test audio** needs no key and is meant for local testing.
 - In the post editor, the **Audio** panel (Editor role and up) generates, previews, replaces and deletes the audio. **Voice & script** picks the voice per post, skips blocks, rewords what is read and adds tags such as `[excited]` or `[pause]` without changing the page.
