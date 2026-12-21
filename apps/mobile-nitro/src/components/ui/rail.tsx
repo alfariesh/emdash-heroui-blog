@@ -1,6 +1,6 @@
 import { ScrollView, ScrollViewContent } from "nitro-ui-renderer";
 import type { ReactNode } from "react";
-import type { Layout } from "./layout";
+import { type Layout, NATURAL_WIDTH } from "./layout";
 
 interface RailProps {
 	children: ReactNode;
@@ -21,7 +21,7 @@ export function Rail({ children, height, gap, inset = 0, layout }: RailProps) {
 			showsHorizontalScrollIndicator={false}
 		>
 			<ScrollViewContent
-				layout={{ flexDirection: "row", alignItems: "center", flexShrink: 0, gap, paddingHorizontal: inset }}
+				layout={{ ...NATURAL_WIDTH, flexDirection: "row", alignItems: "center", gap, paddingHorizontal: inset }}
 			>
 				{children}
 			</ScrollViewContent>

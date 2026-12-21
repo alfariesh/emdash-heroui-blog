@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { IconButton } from "@/components/ui/icon-button";
-import { FILL, RADIUS } from "@/components/ui/layout";
+import { FILL, NATURAL_WIDTH, RADIUS } from "@/components/ui/layout";
 import { RemoteImage } from "@/components/ui/remote-image";
 import { Typography } from "@/components/ui/typography";
 import { ArrowUpRightIcon, LinkIcon, PlayIcon, type IconImage } from "@/lib/icons";
@@ -179,7 +179,7 @@ function Gallery({ images }: { images: CaptionedImage[] }) {
 			showsHorizontalScrollIndicator={false}
 		>
 			<ScrollViewContent
-				layout={{ flexDirection: "row", flexShrink: 0, gap: 12, paddingHorizontal: COLUMN_PADDING }}
+				layout={{ ...NATURAL_WIDTH, flexDirection: "row", gap: 12, paddingHorizontal: COLUMN_PADDING }}
 			>
 				{images.map((image, index) => (
 					<View key={`${image.url}-${index}`} layout={{ width: Math.round(width * 0.78), gap: 8 }}>
@@ -220,7 +220,7 @@ function CodeBlock({ code, label }: { code: string; label?: string }) {
 				contentInsetAdjustmentBehavior="never"
 				showsHorizontalScrollIndicator={false}
 			>
-				<ScrollViewContent layout={{ flexDirection: "row", flexShrink: 0, padding: 16 }}>
+				<ScrollViewContent layout={{ ...NATURAL_WIDTH, flexDirection: "row", padding: 16 }}>
 					<RichText
 						spans={[{ text: code.replace(/\n$/, ""), monospace: true }]}
 						color={palette.foreground}

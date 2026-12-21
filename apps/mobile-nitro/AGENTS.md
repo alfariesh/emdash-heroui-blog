@@ -40,6 +40,7 @@ API origin: `NITRO_PUBLIC_API_URL` (`src/lib/config.ts`, `.env.example`). Only t
 - **Animations** go through `createAnimation()` (`src/lib/animate.ts`), one per animated view: it skips them when the reader prefers reduced motion, and a new run stops the one still playing (two overlapping runs can leave an Android view in the wrong state). `Presence` fades a floating control in and out.
 - **Accessibility** is not built into the views: `useAccessibility()` (`src/lib/use-accessibility.ts`) sets role, label, state and actions. `Pressable` does it for its children; custom touch targets must do it themselves.
 - **Lists** that can grow use `Feed` (`src/components/ui/feed.tsx`) on the native recycling `List`; `ScrollView` is for short content. A tab screen calls `useTabScreen()`, which scrolls it to the top when its tab is tapped again.
+- **Scrolling sideways:** use `Rail` (`src/components/ui/rail.tsx`), or spread `NATURAL_WIDTH` (`src/components/ui/layout.ts`) into the `ScrollViewContent` layout. Without it the content is capped at the viewport width and does not scroll.
 - **Storage** is synchronous (MMKV) behind `src/lib/storage.ts`, with `useSyncExternalStore` stores on top, as in the Expo app.
 - **React Compiler is on**: write plain components, and add `useMemo`/`useCallback` only where an identity is a contract (a native list's data source).
 

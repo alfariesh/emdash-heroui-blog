@@ -152,7 +152,8 @@ function onStatus(status: AudioStatus) {
 		// At the end the position stays on the last frame, so "play" can tell to start over.
 		positionMs,
 		durationMs,
-		failed: false,
+		// A stalled file can become ready after we gave up: keep offering "Try again" until something plays it.
+		failed: state.failed && !status.wantsToPlay,
 	});
 	if (wasPlaying && (!status.isPlaying || Date.now() - lastSavedAt >= SAVE_EVERY_MS)) savePosition();
 }
