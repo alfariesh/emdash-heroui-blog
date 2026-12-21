@@ -226,6 +226,7 @@ function CodeBlock({ code, label }: { code: string; label?: string }) {
 						color={palette.foreground}
 						fontSize={13}
 						lineHeight={20}
+						wraps={false}
 						selectable
 						layout={{ flexShrink: 0 }}
 					/>

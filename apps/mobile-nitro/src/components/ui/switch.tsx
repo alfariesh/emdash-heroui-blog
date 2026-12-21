@@ -1,6 +1,6 @@
 import { View, type ViewRef } from "nitro-ui-renderer";
-import { useLayoutEffect, useRef } from "react";
-import { animate } from "@/lib/animate";
+import { useLayoutEffect, useRef, useState } from "react";
+import { createAnimation } from "@/lib/animate";
 import { usePalette } from "@/theme/use-theme";
 
 const TRACK = { width: 48, height: 24 };
@@ -20,6 +20,7 @@ export function SwitchTrack({ on }: SwitchTrackProps) {
 	const palette = usePalette();
 	const thumb = useRef<ViewRef | null>(null);
 	const mounted = useRef(false);
+	const [animate] = useState(createAnimation);
 
 	useLayoutEffect(() => {
 		const view = thumb.current;
@@ -28,7 +29,7 @@ export function SwitchTrack({ on }: SwitchTrackProps) {
 		if (mounted.current) animate(view, 0.18, move);
 		else move();
 		mounted.current = true;
-	}, [on]);
+	}, [on, animate]);
 
 	return (
 		<View

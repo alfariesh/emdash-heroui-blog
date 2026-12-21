@@ -24,8 +24,10 @@ final class HybridNativeRichText: HybridNativeRichTextSpec {
     let textView = RichTextView()
     view = textView
     layoutNode = LayoutNode(measure: { width, widthMode, height, heightMode in
+      // Whole lines may be wider than the space there is: the scroll view around them shows the rest.
+      let isOpen = widthMode == NLMeasureUndefined || (!textView.wraps && widthMode == NLMeasureAtMost)
       let available = CGSize(
-        width: widthMode == NLMeasureUndefined ? CGFloat.greatestFiniteMagnitude : CGFloat(width),
+        width: isOpen ? CGFloat.greatestFiniteMagnitude : CGFloat(width),
         height: CGFloat.greatestFiniteMagnitude
       )
       let size = textView.sizeThatFits(available)
@@ -33,6 +35,9 @@ final class HybridNativeRichText: HybridNativeRichTextSpec {
       var measuredHeight = Float(ceil(size.height))
       if widthMode == NLMeasureExactly {
         measuredWidth = width
+      } else if !textView.wraps {
+        // Rounding the frame to pixels must not push the last word of the longest line down.
+        measuredWidth += 1
       } else if widthMode == NLMeasureAtMost {
         measuredWidth = min(measuredWidth, width)
       }
@@ -59,6 +64,13 @@ final class HybridNativeRichText: HybridNativeRichTextSpec {
   var font: String? { didSet { needsUpdate = true } }
   var textAlign: RichTextAlignment = .start { didSet { needsUpdate = true } }
   var numberOfLines: Double = 0 { didSet { needsUpdate = true } }
+  var wraps: Bool {
+    get { view.wraps }
+    set {
+      view.wraps = newValue
+      layoutNode.markDirty()
+    }
+  }
   var selectable = false { didSet { view.isSelectable = selectable } }
 
   func setSpans(spans: [RichTextSpan]) throws {

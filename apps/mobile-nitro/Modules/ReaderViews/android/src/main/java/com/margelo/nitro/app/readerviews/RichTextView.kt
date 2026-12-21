@@ -17,6 +17,13 @@ internal class RichTextView(context: Context) : TextView(context) {
   private var downX = 0f
   private var downY = 0f
 
+  /** False breaks lines only where the text does. */
+  var wraps = true
+    set(value) {
+      field = value
+      setHorizontallyScrolling(!value)
+    }
+
   init {
     includeFontPadding = false
     ellipsize = TextUtils.TruncateAt.END

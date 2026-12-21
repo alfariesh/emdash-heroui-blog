@@ -1,6 +1,6 @@
 import { Image, type ViewSpec } from "nitro-ui-renderer";
 import { useEffect, useEffectEvent, useMemo, useRef } from "react";
-import { animate } from "@/lib/animate";
+import { createAnimation } from "@/lib/animate";
 import { remoteImage } from "@/lib/image-loader";
 import { useAccessibility } from "@/lib/use-accessibility";
 import type { Layout } from "./layout";
@@ -29,7 +29,7 @@ export function RemoteImage({ url, alt, resizeMode = "cover", cornerRadius, layo
 		return image.subscribe(() => {
 			const target = view.current;
 			if (image.status === "failed") reportError();
-			else if (target) animate(target, 0.18, () => (target.opacity = 1));
+			else if (target) createAnimation()(target, 0.18, () => (target.opacity = 1));
 		});
 	}, [image]);
 

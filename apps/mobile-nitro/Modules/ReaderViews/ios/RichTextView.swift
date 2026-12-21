@@ -7,6 +7,9 @@ final class RichTextView: UITextView {
 
   var onLink: ((String) -> Void)?
 
+  /// False breaks lines only where the text does, by measuring the view as wide as its longest line.
+  var wraps = true
+
   /// The links as actions, so VoiceOver can open them from the paragraph.
   private var linkActions: [UIAccessibilityCustomAction] = []
 

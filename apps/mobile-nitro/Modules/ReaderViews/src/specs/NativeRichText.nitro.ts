@@ -31,6 +31,8 @@ export declare class NativeRichText extends View {
 	textAlign: RichTextAlignment;
 	/** Maximum number of lines, 0 for no limit. Longer text ends in an ellipsis. */
 	numberOfLines: number;
+	/** False keeps every line of the text whole, however wide that makes the view. For code that scrolls sideways. */
+	wraps: boolean;
 	/** Lets the reader select and copy the text. */
 	selectable: boolean;
 }

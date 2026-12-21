@@ -31,6 +31,8 @@ export interface RichTextProps extends Omit<SharedViewProps, "children"> {
 	font?: FontAsset;
 	textAlign?: RichTextAlignment;
 	numberOfLines?: number;
+	/** False keeps every line whole, for code in a sideways scroll view. True by default. */
+	wraps?: boolean;
 	selectable?: boolean;
 }
 
@@ -69,6 +71,9 @@ export const RichText = registerView("RichText", () => new NativeRichText(), {
 	},
 	numberOfLines: (view, lines) => {
 		view.numberOfLines = lines ?? 0;
+	},
+	wraps: (view, wraps) => {
+		view.wraps = wraps ?? true;
 	},
 	selectable: (view, selectable) => {
 		view.selectable = selectable ?? false;

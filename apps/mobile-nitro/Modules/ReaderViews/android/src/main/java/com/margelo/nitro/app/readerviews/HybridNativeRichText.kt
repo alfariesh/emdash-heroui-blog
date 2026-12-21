@@ -16,6 +16,7 @@ import com.margelo.nitro.core.Callback
 import com.margelo.nitro.core.callOnUI
 import com.margelo.nitro.renderer.ActivityAttachment
 import com.margelo.nitro.renderer.AndroidHost
+import com.margelo.nitro.renderer.LayoutNode
 import com.margelo.nitro.renderer.NativeView
 import com.margelo.nitro.renderer.TextLineHeightSpan
 import com.margelo.nitro.renderer.ViewOperations
@@ -92,6 +93,14 @@ private constructor(
       require(value.isFinite() && value >= 0 && value % 1 == 0.0) { "numberOfLines must be a nonnegative integer." }
       field = value
       label.maxLines = if (value == 0.0) Int.MAX_VALUE else value.toInt()
+      nativeState.layoutNode.markDirty()
+    }
+
+  override var wraps: Boolean
+    get() = label.wraps
+    set(value) {
+      if (label.wraps == value) return
+      label.wraps = value
       nativeState.layoutNode.markDirty()
     }
 
@@ -201,7 +210,13 @@ private constructor(
 
     override fun constructor(): HybridNativeRichText {
       val label = RichTextView(AndroidHost.context)
-      return HybridNativeRichText(label, ViewState(label, textMeasure(label)))
+      val measureText = textMeasure(label)
+      val measure = LayoutNode.Measure { width, widthMode, height, heightMode ->
+        // Whole lines may be wider than the space there is: the scroll view around them shows the rest.
+        val isOpen = !label.wraps && widthMode == LayoutNode.MEASURE_AT_MOST
+        measureText.measure(width, if (isOpen) LayoutNode.MEASURE_UNDEFINED else widthMode, height, heightMode)
+      }
+      return HybridNativeRichText(label, ViewState(label, measure))
     }
   }
 }

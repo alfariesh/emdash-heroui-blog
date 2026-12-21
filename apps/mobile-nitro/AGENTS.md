@@ -37,7 +37,7 @@ API origin: `NITRO_PUBLIC_API_URL` (`src/lib/config.ts`, `.env.example`). Only t
 - **JavaScript runs on the UI thread.** There is no worklet or shared value: a scroll handler may move a native view directly. What changes on every frame goes through a `Signal` (`src/lib/signal.ts`) and `useSignalEffect`, not React state. In exchange, slow JavaScript drops frames: keep handlers short.
 - **Style props are compared by identity, key by key.** A value set on the native view (`ref.current.opacity = …`) survives a re-render as long as the prop for it does not change.
 - **No layout events.** Read positions with `getFrameInWindow()` when they are needed (`src/lib/use-article-scroll.ts`).
-- **Animations** go through `animate()` (`src/lib/animate.ts`), which skips them when the reader prefers reduced motion. `Presence` fades a floating control in and out.
+- **Animations** go through `createAnimation()` (`src/lib/animate.ts`), one per animated view: it skips them when the reader prefers reduced motion, and a new run stops the one still playing (two overlapping runs can leave an Android view in the wrong state). `Presence` fades a floating control in and out.
 - **Accessibility** is not built into the views: `useAccessibility()` (`src/lib/use-accessibility.ts`) sets role, label, state and actions. `Pressable` does it for its children; custom touch targets must do it themselves.
 - **Lists** that can grow use `Feed` (`src/components/ui/feed.tsx`) on the native recycling `List`; `ScrollView` is for short content. A tab screen calls `useTabScreen()`, which scrolls it to the top when its tab is tapped again.
 - **Storage** is synchronous (MMKV) behind `src/lib/storage.ts`, with `useSyncExternalStore` stores on top, as in the Expo app.

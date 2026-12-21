@@ -32,6 +32,12 @@ const TYPES = {
 	overline: { fontSize: 12, lineHeight: 20, weight: "medium", tracking: 0.6, uppercase: true },
 } as const satisfies Record<string, TypeStyle>;
 
+/**
+ * A little more room than the text needs. Labels are measured in whole pixels, and rounding their position can
+ * make the box one pixel narrower, which is enough to cut "Design" to "Desi…". It rounds to nothing on screen.
+ */
+const ROUNDING_ROOM = 0.05;
+
 export type TypographyType = keyof typeof TYPES;
 
 export interface TypographyProps {
@@ -71,7 +77,7 @@ export function Typography({
 	const ref = useAccessibility({ label, role: isHeading ? "header" : undefined });
 	const props = {
 		ref,
-		layout,
+		layout: { paddingRight: layout?.paddingHorizontal ?? ROUNDING_ROOM, ...layout },
 		color: palette[tone],
 		font: FONTS[weight ?? preset.weight],
 		fontSize: fontSize ?? preset.fontSize,

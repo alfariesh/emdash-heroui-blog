@@ -1,6 +1,6 @@
 import { AnimationCurve, View, type ViewRef } from "nitro-ui-renderer";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { animate } from "@/lib/animate";
+import { createAnimation } from "@/lib/animate";
 import type { Layout } from "./layout";
 
 const ENTER_SECONDS = 0.22;
@@ -18,6 +18,7 @@ interface PresenceProps {
 /** Fades and slides a floating control in and out, and unmounts it in between. */
 export function Presence({ visible, children, layout }: PresenceProps) {
 	const view = useRef<ViewRef | null>(null);
+	const [animate] = useState(createAnimation);
 	const [mounted, setMounted] = useState(visible);
 	if (visible && !mounted) setMounted(true);
 
@@ -39,7 +40,7 @@ export function Presence({ visible, children, layout }: PresenceProps) {
 		animate(target, EXIT_SECONDS, hide, AnimationCurve.EaseIn);
 		const timer = setTimeout(() => setMounted(false), EXIT_SECONDS * 1000);
 		return () => clearTimeout(timer);
-	}, [visible]);
+	}, [visible, animate]);
 
 	if (!mounted) return null;
 	return (

@@ -9,7 +9,7 @@ import {
 	type ViewSpec,
 } from "nitro-ui-renderer";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { animate } from "@/lib/animate";
+import { createAnimation } from "@/lib/animate";
 import { useAccessibility } from "@/lib/use-accessibility";
 import type { Layout } from "./layout";
 
@@ -50,7 +50,12 @@ function centerY(view: ViewSpec): number {
 	return y + height / 2;
 }
 
-function showPressed(view: ViewSpec, feedback: PressFeedback, pressed: boolean): void {
+function showPressed(
+	animate: ReturnType<typeof createAnimation>,
+	view: ViewSpec,
+	feedback: PressFeedback,
+	pressed: boolean,
+): void {
 	if (feedback === "none") return;
 	animate(
 		view,
@@ -72,6 +77,7 @@ function createRecognizers(handlers: { current: PressHandlers & { feedback: Pres
 	const tap = new TapGestureRecognizer();
 	tap.onTap = () => handlers.current.onPress();
 
+	const animate = createAnimation();
 	let restingY: number | null = null;
 	const press = new LongPressGestureRecognizer();
 	press.minimumPressDuration = PRESS_DELAY;
@@ -81,7 +87,7 @@ function createRecognizers(handlers: { current: PressHandlers & { feedback: Pres
 	press.onLongPress = ({ state }, view) => {
 		if (state === GestureRecognizerState.Began) {
 			restingY = centerY(view);
-			showPressed(view, handlers.current.feedback, true);
+			showPressed(animate, view, handlers.current.feedback, true);
 			handlers.current.onPressIn?.();
 			return;
 		}
@@ -89,7 +95,7 @@ function createRecognizers(handlers: { current: PressHandlers & { feedback: Pres
 		const scrolled = Math.abs(centerY(view) - restingY) > SCROLL_TOLERANCE;
 		if (state === GestureRecognizerState.Changed && !scrolled) return;
 		restingY = null;
-		showPressed(view, handlers.current.feedback, false);
+		showPressed(animate, view, handlers.current.feedback, false);
 	};
 
 	const hold = new LongPressGestureRecognizer();
