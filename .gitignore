@@ -19,6 +19,7 @@ apps/web/data.db
 apps/web/data.db-*
 apps/web/uploads
 apps/web/.emdash/migrations.json
+apps/web/.emdash/UPGRADE.md
 
 # OS / editor
 .DS_Store

@@ -120,9 +120,30 @@ The highest **Priority** wins within a placement; ID ascending breaks ties. Disa
 
 ### Admin sidebar names
 
-The sidebar reads each collection's **Label** from the CMS schema. Labels are editable metadata; changing the admin interface language does not translate custom collection or field labels in EmDash 1.4. This template seeds English labels (`Ads`, `Posts`, `Pages`), while an existing database keeps its saved labels after a deploy. `setup:ads` installs the schedule widget without overwriting custom field labels.
+The sidebar reads each collection's **Label** from the CMS schema. Labels are editable metadata; changing the admin interface language does not translate custom collection or field labels in EmDash. This template seeds English labels (`Ads`, `Posts`, `Pages`), while an existing database keeps its saved labels after a deploy. `setup:ads` installs the schedule widget without overwriting custom field labels.
 
 To rename an existing collection, open **Content Types**, edit the collection, set **Label** to `Ads` and **Singular label** to `Ad`, then save. Keep the slug `ads`: code and API clients use that stable identifier. Field labels can be edited in the same content type. Per-admin-language collection labels require support in EmDash core; this template does not rewrite the admin DOM or patch dependency files to simulate translation.
+
+## Upgrading EmDash
+
+`emdash`, `@emdash-cms/admin` and `@emdash-cms/cloudflare` move together, and `@cloudflare/kumo` must be the exact version the admin uses (`npm view @emdash-cms/admin@latest dependencies.@cloudflare/kumo`), or the plugins' admin screens lose their styles. The official updater does the first part and writes a work order (`.emdash/UPGRADE.md`, not committed):
+
+```bash
+cd apps/web && npx upgrade-emdash@latest
+```
+
+It also installs the EmDash agent skills into `apps/web`; this repository keeps them in `.agents/skills` at the root, so move them there.
+
+A new version can add database migrations. They run by themselves on the first request, locally and in production, and cannot be undone by going back to the old code. (A Worker leaves a migration that touches more than about 5,000 entries and revisions to `emdash migrate` and answers 503 until then: see [core migrations](https://docs.emdashcms.com/deployment/core-migrations/).) Record a recovery point right before you deploy, and keep `EMDASH_ENCRYPTION_KEY` with it:
+
+```bash
+pnpm --filter @blog/web exec wrangler d1 time-travel info emdash-blog   # note the bookmark
+pnpm deploy:web
+# only if you must go back: restore the bookmark, then deploy the previous commit
+pnpm --filter @blog/web exec wrangler d1 time-travel restore emdash-blog --bookmark="<bookmark>"
+```
+
+Time Travel does not cover R2 media. See [Backups and recovery](https://docs.emdashcms.com/guides/backups/).
 
 ## `src/` layout
 
