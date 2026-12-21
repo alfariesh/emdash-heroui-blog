@@ -38,7 +38,7 @@ const TOKENS = [
 ];
 
 const TOKEN = new RegExp(`\\b(?:${TOKENS.join("|")})\\b`, "i");
-const SKIP_DIRS = new Set(["node_modules", "dist", ".astro", ".git"]);
+const SKIP_DIRS = new Set(["node_modules", "dist", ".astro", ".git", ".nitro"]);
 const TEXT_EXT = new Set([".md", ".ts", ".tsx", ".mjs", ".json", ".jsonc", ".astro", ".css"]);
 
 async function filesUnder(dir: string): Promise<string[]> {
@@ -81,6 +81,8 @@ test("first-party copy has no Indonesian tokens", async () => {
 		path.join(ROOT, "apps/web/seed"),
 		path.join(ROOT, "apps/web/scripts"),
 		path.join(ROOT, "apps/mobile/src"),
+		path.join(ROOT, "apps/mobile-nitro/src"),
+		path.join(ROOT, "apps/mobile-nitro/scripts"),
 		path.join(ROOT, "packages/shared/src"),
 	];
 	const files = [

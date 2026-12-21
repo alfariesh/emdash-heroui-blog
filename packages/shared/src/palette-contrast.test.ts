@@ -46,9 +46,17 @@ interface Palette {
 	dark: string;
 }
 
+/** `name: "value",` lines of a TypeScript palette, as the CSS declarations the checks below read. */
+function cssDeclarations(object: string): string {
+	return [...object.matchAll(/(\w+): "([^"]+)",/g)]
+		.map(([, name, value]) => `--${name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}: ${value};`)
+		.join("\n");
+}
+
 async function palettes(): Promise<Palette[]> {
 	const web = await readFile(`${ROOT}apps/web/src/styles/global.css`, "utf8");
 	const mobile = await readFile(`${ROOT}apps/mobile/src/global.css`, "utf8");
+	const nitro = await readFile(`${ROOT}apps/mobile-nitro/src/theme/palette.ts`, "utf8");
 	const block = (source: string, pattern: RegExp, label: string) => {
 		const match = pattern.exec(source);
 		assert.ok(match, `${label} block not found`);
@@ -67,6 +75,12 @@ async function palettes(): Promise<Palette[]> {
 			light: block(mobile, /@variant light \{([\s\S]*?)\n\t\t\}/, "mobile light"),
 			dark: block(mobile, /@variant dark \{([\s\S]*?)\n\t\t\}/, "mobile dark"),
 		},
+		{
+			app: "mobile-nitro",
+			theme: "",
+			light: cssDeclarations(block(nitro, /LIGHT_PALETTE: Palette = \{([\s\S]*?)\n\}/, "mobile-nitro light")),
+			dark: cssDeclarations(block(nitro, /DARK_PALETTE: Palette = \{([\s\S]*?)\n\}/, "mobile-nitro dark")),
+		},
 	];
 }
 
@@ -79,7 +93,7 @@ const PAIRS: ReadonlyArray<readonly [string, string, string]> = [
 	["--field-placeholder", "--field-background", "input placeholder"],
 ];
 
-test("both apps keep key text pairs at WCAG AA in both themes", async () => {
+test("every app keeps key text pairs at WCAG AA in both themes", async () => {
 	const failures: string[] = [];
 	let checked = 0;
 	for (const palette of await palettes()) {
@@ -100,8 +114,8 @@ test("both apps keep key text pairs at WCAG AA in both themes", async () => {
 		}
 	}
 	assert.deepEqual(failures, []);
-	// The core pairs must resolve in all four palettes, so the test cannot pass by skipping them.
-	assert.ok(checked >= 4 * 3, `only ${checked} pairs were checked`);
+	// The core pairs must resolve in all six palettes, so the test cannot pass by skipping them.
+	assert.ok(checked >= 6 * 3, `only ${checked} pairs were checked`);
 });
 
 test("the light accent is the deepened orange and the dark accent the full logo orange", async () => {

@@ -4,11 +4,12 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "EmDash blog: web (Astro + HeroUI) and mobile (React Native + HeroUI Native)",
+  "description": "EmDash blog: web (Astro + HeroUI) and mobile (React Native + HeroUI Native, and a NitroUI version)",
   "scripts": {
     "dev": "pnpm --filter @blog/web dev",
     "dev:stop": "pnpm --filter @blog/web exec astro dev stop",
     "dev:mobile": "pnpm --filter @blog/mobile start",
+    "dev:mobile-nitro": "pnpm --filter @blog/mobile-nitro start",
     "build": "pnpm --filter @blog/web build",
     "typecheck": "pnpm --recursive --if-present typecheck",
     "test": "pnpm --recursive --if-present test",

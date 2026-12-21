@@ -1,0 +1,11 @@
+// Copy to ios/Local.xcconfig (git-ignored).
+
+APP_NAME = Blog
+APP_ID = com.example.blog.nitro
+DEVELOPMENT_TEAM = ABCDE12345
+
+// Universal Links: https links to this domain open the app. Needs a paid Apple
+// Developer Program team, and apps/web must serve apple-app-site-association
+// for <Team ID>.<APP_ID> (see README.md). Leave both out otherwise.
+// APP_LINK_DOMAIN = blog.example.com
+// CODE_SIGN_ENTITLEMENTS = NitroUI/App.entitlements

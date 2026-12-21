@@ -1,0 +1,44 @@
+{
+	"name": "@blog/mobile-nitro",
+	"version": "1.0.0",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"start": "nitro-ui start",
+		"ios": "nitro-ui ios",
+		"android": "nitro-ui android",
+		"prepare:native": "nitro-ui prepare",
+		"icons": "node scripts/generate-icons.ts",
+		"typecheck": "nitro-ui prepare && tsc --noEmit",
+		"test": "node --test \"src/**/*.test.ts\"",
+		"export": "node scripts/export.ts",
+		"build:android": "nitro-ui android --build-only --release"
+	},
+	"dependencies": {
+		"@blog/shared": "workspace:*",
+		"@tanstack/query-core": "^5.105.3",
+		"@tanstack/query-sync-storage-persister": "^5.105.3",
+		"@tanstack/react-query": "^5.105.3",
+		"@tanstack/react-query-persist-client": "^5.105.3",
+		"app-audioplayer": "workspace:*",
+		"app-device": "workspace:*",
+		"app-readerviews": "workspace:*",
+		"nitro-links": "0.7.0",
+		"nitro-mmkv": "0.7.0",
+		"nitro-ui-cli": "0.7.0",
+		"nitro-ui-core": "0.7.0",
+		"nitro-ui-glass": "0.7.0",
+		"nitro-ui-navigation": "0.7.0",
+		"nitro-ui-renderer": "0.7.0",
+		"nitro-ui-runtime": "0.7.0",
+		"react": "19.3.0"
+	},
+	"devDependencies": {
+		"@hugeicons/core-free-icons": "^4.4.0",
+		"@types/node": "^26.6.6",
+		"@types/react": "19.3.0",
+		"bun": "1.4.4",
+		"typescript": "^6.0.3"
+	}
+}

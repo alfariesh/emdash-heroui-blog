@@ -19,7 +19,7 @@ pnpm dev        # from this folder or from the repo root
 
 ## Public API (`/api/v1`)
 
-Read-only JSON for the mobile app. Only published content is returned; drafts are always 404. Response types and the client live in `@blog/shared` (`packages/shared/src/api/`).
+Read-only JSON for the mobile apps. Only published content is returned; drafts are always 404. Response types and the client live in `@blog/shared` (`packages/shared/src/api/`).
 
 | Endpoint | Returns |
 |---|---|
@@ -49,11 +49,11 @@ So that `https://your-domain/posts/…` (and `/pages/…`, `/category/…`, `/ta
 | Variable | Value |
 |---|---|
 | `APP_LINKS_IOS_APP_IDS` | `<Team ID>.<bundle id>`, for example `ABCDE12345.com.example.blog` (several allowed, separated by commas) |
-| `APP_LINKS_ANDROID_PACKAGE` | Android package (the app's `APP_ID`), for example `com.example.blog` |
+| `APP_LINKS_ANDROID_PACKAGE` | Android package (the app's `APP_ID`), for example `com.example.blog` (several allowed, separated by commas) |
 | `APP_LINKS_ANDROID_SHA256` | SHA-256 fingerprint of the signing certificate, `AB:CD:…` (several allowed, separated by commas) |
 | `APP_LINKS_IOS_STORE_ID` | Numeric App Store ID (App Store Connect → App Information → Apple ID). Shows Safari's Smart App Banner on every page; the Open button opens the same page in the app |
 
-After `pnpm run deploy`, check `https://your-domain/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json`: both must be 200 with JSON. The app-side steps are in `apps/mobile/README.md`.
+After `pnpm run deploy`, check `https://your-domain/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json`: both must be 200 with JSON. The app-side steps are in `apps/mobile/README.md` and `apps/mobile-nitro/README.md`.
 
 ## Article audio ("Listen to this article")
 

@@ -1,0 +1,71 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <!-- Offline notices (Modules/Device). -->
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <!-- "Listen to this article" in the background (Modules/AudioPlayer). -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+  <queries>
+    <!-- The in-app browser (Custom Tabs) and mailto: links. -->
+    <intent>
+      <action android:name="android.support.customtabs.action.CustomTabsService" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.SENDTO" />
+      <data android:scheme="mailto" />
+    </intent>
+  </queries>
+
+  <application
+    android:allowBackup="true"
+    android:icon="@mipmap/ic_launcher"
+    android:label="${appName}"
+    android:supportsRtl="true"
+    android:theme="@style/NitroUITheme">
+    <activity
+      android:name=".MainActivity"
+      android:enableOnBackInvokedCallback="true"
+      android:exported="true"
+      android:launchMode="singleTask"
+      android:windowSoftInputMode="adjustResize">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+      <!-- Deep links: blognitro://posts/slug. Keep the scheme in step with app.json, which registers it on iOS. -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="blognitro" />
+      </intent-filter>
+      <!--
+        App Links on the blog's domain. The paths mirror APP_LINK_PATH_PREFIXES (@blog/shared), checked by
+        src/lib/native-config.test.ts. "/posts/..*" needs a character after the prefix, so /posts/ stays on the web.
+      -->
+      <intent-filter android:autoVerify="true" tools:targetApi="m">
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="https" />
+        <data android:host="${appLinkHost}" />
+        <data android:pathPattern="/posts/..*" />
+        <data android:pathPattern="/pages/..*" />
+        <data android:pathPattern="/category/..*" />
+        <data android:pathPattern="/tag/..*" />
+      </intent-filter>
+    </activity>
+
+    <!-- NitroUI does not merge a module's manifest, so the player's service is declared here. -->
+    <service
+      android:name="com.margelo.nitro.app.audioplayer.PlaybackService"
+      android:exported="true"
+      android:foregroundServiceType="mediaPlayback">
+      <intent-filter>
+        <action android:name="androidx.media3.session.MediaSessionService" />
+      </intent-filter>
+    </service>
+  </application>
+</manifest>

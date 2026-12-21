@@ -1,0 +1,6 @@
+<resources>
+  <!-- Page background of src/theme/palette.ts, shown before the first frame. -->
+  <color name="background">#F5F3F1</color>
+  <!-- Logo red: the launcher icon background. -->
+  <color name="brand">#F14422</color>
+</resources>

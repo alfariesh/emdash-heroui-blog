@@ -1,4 +1,4 @@
-This is the web app of the monorepo (`apps/web`): an EmDash site -- a CMS built on Astro with a full admin UI -- running on **Cloudflare Workers** with **D1** (database) and **R2** (media). It is also the content source for the mobile app. See the root `AGENTS.md` for the workspace layout.
+This is the web app of the monorepo (`apps/web`): an EmDash site -- a CMS built on Astro with a full admin UI -- running on **Cloudflare Workers** with **D1** (database) and **R2** (media). It is also the content source for the mobile apps (`apps/mobile`, `apps/mobile-nitro`). See the root `AGENTS.md` for the workspace layout.
 
 ## Commands
 

@@ -1,0 +1,23 @@
+{
+	"$schema": "https://nitro.margelo.com/nitro.schema.json",
+	"environment": "bare",
+	"cxxNamespace": [
+		"app",
+		"readerviews"
+	],
+	"apple": {
+		"moduleName": "ReaderViews"
+	},
+	"android": {
+		"namespace": [
+			"app",
+			"readerviews"
+		],
+		"cxxLibName": "ReaderViews"
+	},
+	"ignorePaths": [
+		"**/node_modules",
+		"**/.build",
+		"**/.swiftpm"
+	]
+}

@@ -1,6 +1,6 @@
 # @blog/mobile
 
-A blog reader for iOS and Android: [Expo](https://expo.dev) SDK 58 (React Native 0.88), [HeroUI Native](https://heroui.com/docs/native) on [Uniwind](https://uniwind.dev) (Tailwind CSS v4), Expo Router, TanStack Query, and FlashList. Content comes from the read-only public API in `apps/web` (`/api/v1`), so the app ships no token or secret.
+A blog reader for iOS and Android: [Expo](https://expo.dev) SDK 58 (React Native 0.88), [HeroUI Native](https://heroui.com/docs/native) on [Uniwind](https://uniwind.dev) (Tailwind CSS v4), Expo Router, TanStack Query, and FlashList. Content comes from the read-only public API in `apps/web` (`/api/v1`), so the app ships no token or secret. A second version of the app, built with NitroUI, is in [`apps/mobile-nitro`](../mobile-nitro/README.md).
 
 ## Features
 

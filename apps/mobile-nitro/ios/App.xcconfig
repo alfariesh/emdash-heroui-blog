@@ -1,0 +1,8 @@
+// App identity. The defaults keep the repo domain-neutral: put your own values
+// in ios/Local.xcconfig (git-ignored, see Local.xcconfig.example).
+#include "../.nitro/NitroUI.xcconfig"
+
+APP_NAME = Blog
+APP_ID = com.example.blog.nitro
+
+#include? "Local.xcconfig"

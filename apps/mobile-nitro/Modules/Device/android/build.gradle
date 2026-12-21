@@ -1,0 +1,4 @@
+dependencies {
+  // Custom Tabs: Device.openBrowser.
+  implementation("androidx.browser:browser:1.10.0")
+}

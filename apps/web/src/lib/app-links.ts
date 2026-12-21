@@ -9,6 +9,7 @@
  *   APP_LINKS_IOS_APP_IDS      "<Team ID>.<bundle id>", e.g. ABCDE12345.com.example.blog.
  *                              Several comma-separated, e.g. a preview and a production build.
  *   APP_LINKS_ANDROID_PACKAGE  Android package (the app's APP_ID), e.g. com.example.blog.
+ *                              Several comma-separated, e.g. the Expo and the NitroUI app.
  *   APP_LINKS_ANDROID_SHA256   SHA-256 fingerprints of the signing certificates, comma-separated
  *                              (Play App Signing key, plus the upload/EAS key for sideloaded builds).
  *   APP_LINKS_IOS_STORE_ID     Numeric App Store ID (App Store Connect → App Information → Apple ID):
@@ -79,29 +80,25 @@ export function appleAppSiteAssociation(): object | null {
 	};
 }
 
-/** Digital Asset Links statement for the configured Android app, or null when it is not set. */
+/** One Digital Asset Links statement per configured Android app, or null when there are none. */
 export function assetLinks(): object[] | null {
-	const packageName = variable("APP_LINKS_ANDROID_PACKAGE");
+	const packageNames = valid("APP_LINKS_ANDROID_PACKAGE", list(variable("APP_LINKS_ANDROID_PACKAGE")), (name) =>
+		ANDROID_PACKAGE.test(name) ? name : null,
+	);
 	const fingerprints = valid(
 		"APP_LINKS_ANDROID_SHA256",
 		list(variable("APP_LINKS_ANDROID_SHA256")),
 		normalizeFingerprint,
 	);
-	if (!packageName || fingerprints.length === 0) return null;
-	if (!ANDROID_PACKAGE.test(packageName)) {
-		console.warn(`[app-links] APP_LINKS_ANDROID_PACKAGE: ignoring invalid value "${packageName}"`);
-		return null;
-	}
-	return [
-		{
-			relation: ["delegate_permission/common.handle_all_urls"],
-			target: {
-				namespace: "android_app",
-				package_name: packageName,
-				sha256_cert_fingerprints: fingerprints,
-			},
+	if (packageNames.length === 0 || fingerprints.length === 0) return null;
+	return packageNames.map((packageName) => ({
+		relation: ["delegate_permission/common.handle_all_urls"],
+		target: {
+			namespace: "android_app",
+			package_name: packageName,
+			sha256_cert_fingerprints: fingerprints,
 		},
-	];
+	}));
 }
 
 /**

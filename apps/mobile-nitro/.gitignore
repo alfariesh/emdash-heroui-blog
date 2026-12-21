@@ -1,0 +1,23 @@
+# NitroUI: linked packages, generated config and build output (`nitro-ui prepare` recreates it)
+.nitro/
+dist/
+nitro-env.d.ts
+
+# Local overrides
+.env*.local
+ios/Local.xcconfig
+
+# Xcode
+**/xcuserdata/
+**/.swiftpm/
+**/.build/
+
+# Gradle
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/**/build/
+android/**/.cxx/
+
+# Nitro bindings, generated from Modules/*/src/**/*.nitro.ts by `nitro-ui prepare`
+Modules/*/nitrogen/

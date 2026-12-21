@@ -33,7 +33,8 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      # packages/shared (tsc), apps/web (astro check), apps/mobile (typegen + tsc)
+      # packages/shared (tsc), apps/web (astro check), apps/mobile (typegen + tsc),
+      # apps/mobile-nitro (nitro-ui prepare + tsc)
       - name: Typecheck
         run: pnpm typecheck
 
@@ -47,3 +48,8 @@ jobs:
       # The only check that runs Metro, Uniwind's CSS compiler and Hermes.
       - name: Export mobile bundles
         run: pnpm --filter @blog/mobile export
+
+      # The only check that runs NitroUI's bundler and Hermes. Its native code is
+      # compiled in mobile-nitro.yml.
+      - name: Export NitroUI bundles
+        run: pnpm --filter @blog/mobile-nitro export

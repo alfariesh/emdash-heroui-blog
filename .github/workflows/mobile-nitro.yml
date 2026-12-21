@@ -1,0 +1,85 @@
+# Compiles the native projects of apps/mobile-nitro. They are checked in and
+# hold hand-written Swift and Kotlin (Modules/), which ci.yml cannot check: it
+# only bundles the JavaScript. The builds are slow (Hermes and NitroUI compile
+# from source), so they run only when something they use changes.
+name: Mobile (NitroUI) builds
+
+on:
+  push:
+    paths: &paths
+      - "apps/mobile-nitro/**"
+      - "!apps/mobile-nitro/**/*.md"
+      - "packages/shared/src/**"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/mobile-nitro.yml"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-nitro-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      # Version comes from "packageManager" in package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      # The versions android/ and NitroUI's Gradle plugin ask for.
+      - name: Install the NDK and CMake
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "ndk;29.0.14206865" "cmake;3.22.1" >/dev/null
+
+      - name: Install
+        run: pnpm install --frozen-lockfile --filter "@blog/mobile-nitro..."
+
+      - name: Build (debug, arm64)
+        run: pnpm --filter @blog/mobile-nitro exec nitro-ui android --build-only --abi arm64-v8a
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blog-nitro-debug-apk
+          path: apps/mobile-nitro/android/app/build/outputs/apk/debug/*.apk
+          retention-days: 7
+
+  ios:
+    name: iOS
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    # The image that carries Xcode 27, which NitroUI 0.7 needs.
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile --filter "@blog/mobile-nitro..."
+
+      - name: Build (debug, simulator)
+        run: pnpm --filter @blog/mobile-nitro exec nitro-ui ios --build-only

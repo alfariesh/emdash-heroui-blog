@@ -1,0 +1,23 @@
+{
+	"$schema": "https://nitro.margelo.com/nitro.schema.json",
+	"environment": "bare",
+	"cxxNamespace": [
+		"app",
+		"audioplayer"
+	],
+	"apple": {
+		"moduleName": "AudioPlayer"
+	},
+	"android": {
+		"namespace": [
+			"app",
+			"audioplayer"
+		],
+		"cxxLibName": "AudioPlayer"
+	},
+	"ignorePaths": [
+		"**/node_modules",
+		"**/.build",
+		"**/.swiftpm"
+	]
+}
