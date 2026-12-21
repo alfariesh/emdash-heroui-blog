@@ -1,5 +1,5 @@
 /// <reference types="node" />
-// Run with `pnpm --filter @blog/mobile test`: Node's built-in runner strips the types.
+// Run with `pnpm --filter @blog/shared test`: Node's built-in runner strips the types.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { initials, splitLinks } from "./text.ts";

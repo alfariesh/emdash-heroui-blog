@@ -1,4 +1,4 @@
-import type { ApiAdSlot } from "@blog/shared";
+import type { ApiAdSlot } from "../api";
 
 /** Client-side safety cap; ads are never kept with the offline reading cache. */
 export const MAX_AD_LEASE_MS = 60_000;

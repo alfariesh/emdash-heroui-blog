@@ -3,7 +3,7 @@
  * Rendering needs them as nested lists, so this pass groups them (the same
  * job as @portabletext/toolkit's nestLists, without the dependency).
  */
-import type { ApiPortableTextBlock, ApiPortableTextTextBlock } from "@blog/shared";
+import type { ApiPortableTextBlock, ApiPortableTextTextBlock } from "../api";
 
 export type ListType = "bullet" | "number";
 

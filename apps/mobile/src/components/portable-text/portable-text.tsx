@@ -1,8 +1,8 @@
 import type { ApiPortableTextBlock } from "@blog/shared";
+import { groupBlocks, type ListNode } from "@blog/shared/reader";
 import { cn } from "heroui-native/utils";
 import { Text, View } from "react-native";
 import { useOpenLink } from "@/lib/use-open-link";
-import { groupBlocks, type ListNode } from "./group-blocks";
 import { ObjectBlock } from "./object-blocks";
 import { TextBlock, type ReadAlong } from "./text-block";
 

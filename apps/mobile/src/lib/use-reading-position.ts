@@ -1,7 +1,7 @@
+import type { ReadingPosition } from "@blog/shared/reader";
 import { useEffect, useState } from "react";
 import { AppState, type LayoutChangeEvent } from "react-native";
 import { useSharedValue, type SharedValue } from "react-native-reanimated";
-import type { ReadingPosition } from "./reading-positions";
 import { getReadingPosition, saveReadingPosition } from "./reading-progress";
 
 /** After this long the reader has clearly chosen to start over. */

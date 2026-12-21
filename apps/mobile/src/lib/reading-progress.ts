@@ -1,9 +1,9 @@
 /**
  * "Continue reading": where the reader left each article, on the device
  * only (like bookmarks). The article screen saves when it closes or the app
- * goes to the background, never per scroll frame. Rules: reading-positions.ts.
+ * goes to the background, never per scroll frame. Rules: @blog/shared/reader.
  */
-import { parsePositions, recordPosition, type ReadingPosition } from "./reading-positions";
+import { parsePositions, recordPosition, type ReadingPosition } from "@blog/shared/reader";
 import { storage } from "./storage";
 
 const STORAGE_KEY = "reading-positions";

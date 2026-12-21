@@ -4,7 +4,7 @@
  * and the player's small formatting helpers. No React, no native modules, so
  * Node's test runner can load it (read-along.test.ts).
  */
-import type { ApiAudioBlock } from "@blog/shared";
+import type { ApiAudioBlock } from "../api";
 
 /** The narrated block (index into `blocks`) and word (-1 between words) at a time. */
 export interface ReadAlongPosition {
@@ -79,6 +79,25 @@ export function splitWords(spans: readonly string[]): WordSegment[][] {
 		}
 		return segments;
 	});
+}
+
+/**
+ * Where one of those words sits in the joined span texts, as UTF-16 offsets, for text views that mark a range
+ * instead of nesting runs. Null when the block has no such word (-1 is "between words").
+ */
+export function wordRange(spans: readonly string[], word: number): { start: number; end: number } | null {
+	if (word < 0) return null;
+	let offset = 0;
+	let start = -1;
+	let end = -1;
+	for (const segment of splitWords(spans).flat()) {
+		if (segment.word === word) {
+			if (start < 0) start = offset;
+			end = offset + segment.text.length;
+		}
+		offset += segment.text.length;
+	}
+	return start < 0 ? null : { start, end };
 }
 
 /** "m:ss", or "h:mm:ss" from an hour. */

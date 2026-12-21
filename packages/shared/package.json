@@ -3,11 +3,12 @@
 	"version": "0.0.0",
 	"private": true,
 	"license": "MIT",
-	"description": "Framework-agnostic code shared by the web (Astro) and mobile (React Native) apps",
+	"description": "Framework-agnostic code shared by the web (Astro) and mobile (Expo and NitroUI) apps",
 	"type": "module",
 	"sideEffects": false,
 	"exports": {
-		".": "./src/index.ts"
+		".": "./src/index.ts",
+		"./reader": "./src/reader/index.ts"
 	},
 	"scripts": {
 		"typecheck": "tsc --noEmit",

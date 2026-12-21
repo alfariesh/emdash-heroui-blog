@@ -8,16 +8,9 @@
  * `usePlayback()` for the controls, `useReadAlongWord()` for one block's
  * highlight, which changes only when the narration reaches another word.
  * The pure rules (position lookup, word split, resume, stall) are in
- * read-along.ts.
+ * @blog/shared/reader (read-along.ts).
  */
 import type { ApiPostAudio } from "@blog/shared";
-import {
-	createAudioPlayer,
-	setAudioModeAsync,
-	type AudioPlayer,
-	type AudioStatus,
-} from "expo-audio";
-import { useSyncExternalStore } from "react";
 import {
 	clampSeek,
 	isStalled,
@@ -26,7 +19,14 @@ import {
 	positionToSave,
 	resumeStartMs,
 	type ReadAlongPosition,
-} from "./read-along";
+} from "@blog/shared/reader";
+import {
+	createAudioPlayer,
+	setAudioModeAsync,
+	type AudioPlayer,
+	type AudioStatus,
+} from "expo-audio";
+import { useSyncExternalStore } from "react";
 import { storage } from "./storage";
 
 /** What is playing: enough for the controls and the lock screen. */

@@ -1,6 +1,6 @@
 /**
  * Pure state for "Continue reading": where the reader left each article.
- * Storage lives in reading-progress.ts; this file has no imports so the
+ * Storage lives in each app's reading-progress.ts; this file has no imports so the
  * rules are unit-tested with Node.
  */
 

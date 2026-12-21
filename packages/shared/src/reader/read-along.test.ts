@@ -1,6 +1,6 @@
 /// <reference types="node" />
-// Run with `pnpm --filter @blog/mobile test`: Node's built-in runner strips the types.
-import type { ApiAudioBlock } from "@blog/shared";
+// Run with `pnpm --filter @blog/shared test`: Node's built-in runner strips the types.
+import type { ApiAudioBlock } from "../api";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
@@ -16,6 +16,7 @@ import {
 	positionToSave,
 	resumeStartMs,
 	splitWords,
+	wordRange,
 } from "./read-along.ts";
 
 const block = (key: string, text: string, words: number[]): ApiAudioBlock => ({
@@ -84,6 +85,18 @@ test("splitWords numbers words across spans like the concatenated text", () => {
 	const lastWord = Math.max(...segments.flat().map((segment) => segment.word));
 	assert.equal(lastWord + 1, spans.join("").split(/\s+/).filter(Boolean).length);
 	assert.deepEqual(splitWords(["", "x"]), [[], [{ text: "x", word: 0 }]]);
+});
+
+test("wordRange locates a word in the joined text, also across spans", () => {
+	const spans = ["Hello ", "wor", "ld and", " more  text"];
+	const joined = spans.join("");
+	const word = (index: number) => {
+		const range = wordRange(spans, index);
+		return range && joined.slice(range.start, range.end);
+	};
+	assert.deepEqual([0, 1, 2, 3, 4].map(word), ["Hello", "world", "and", "more", "text"]);
+	assert.equal(wordRange(spans, 5), null);
+	assert.equal(wordRange(spans, -1), null);
 });
 
 test("formatTime and listenLabel", () => {

@@ -5,13 +5,13 @@
  * every list and detail.
  */
 import type { ApiAdPlacement, ApiPage, ApiPostSummary, ApiSearchResult } from "@blog/shared";
+import { adRefreshDelay, createAdSnapshot, MAX_AD_LEASE_MS } from "@blog/shared/reader";
 import {
 	infiniteQueryOptions,
 	queryOptions,
 	type InfiniteData,
 	type QueryClient,
 } from "@tanstack/react-query";
-import { adRefreshDelay, createAdSnapshot, MAX_AD_LEASE_MS } from "./ad-snapshot";
 import { api } from "./api";
 
 const MINUTE = 60_000;

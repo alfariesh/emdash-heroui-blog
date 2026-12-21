@@ -1,5 +1,6 @@
 import type { ApiComment } from "@blog/shared";
 import { formatCount, formatDate } from "@blog/shared";
+import { initials, splitLinks } from "@blog/shared/reader";
 import { useQuery } from "@tanstack/react-query";
 import { Avatar } from "heroui-native/avatar";
 import { Button } from "heroui-native/button";
@@ -14,7 +15,6 @@ import { Icon } from "@/components/ui/icon";
 import { CommentWriteIcon, RefreshIcon } from "@/lib/icons";
 import { openExternal } from "@/lib/links";
 import { postCommentsQuery } from "@/lib/queries";
-import { initials, splitLinks } from "@/lib/text";
 import { useOpenLink } from "@/lib/use-open-link";
 
 /** Threads shown before "Show …": a long discussion would otherwise bury "Read next". */

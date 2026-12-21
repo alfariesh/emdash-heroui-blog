@@ -1,4 +1,5 @@
 import type { ApiPost } from "@blog/shared";
+import { formatTime, listenLabel, listenMinutes, speedLabel } from "@blog/shared/reader";
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import { Button } from "heroui-native/button";
@@ -43,7 +44,6 @@ import {
 	RefreshIcon,
 	type IconSvgElement,
 } from "@/lib/icons";
-import { formatTime, listenLabel, listenMinutes, speedLabel } from "@/lib/read-along";
 
 /** Same size and bottom offset as the back-to-top button, so the two share a row. */
 export const MINI_PLAYER_HEIGHT = 48;

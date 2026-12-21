@@ -1,10 +1,10 @@
 import { formatReadingTime, type ApiByline } from "@blog/shared";
+import { initials } from "@blog/shared/reader";
 import { Avatar } from "heroui-native/avatar";
 import { Typography } from "heroui-native/text";
 import { cn } from "heroui-native/utils";
 import type { ReactNode } from "react";
 import { View } from "react-native";
-import { initials } from "@/lib/text";
 
 interface BylineProps {
 	bylines: ApiByline[];

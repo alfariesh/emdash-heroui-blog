@@ -1,11 +1,11 @@
 import type { ApiPortableTextMarkDef, ApiPortableTextSpan, ApiPortableTextTextBlock } from "@blog/shared";
+import { splitWords, type WordSegment } from "@blog/shared/reader";
 import * as Haptics from "expo-haptics";
 import { Typography } from "heroui-native/text";
 import { cn } from "heroui-native/utils";
 import { useEffect, useEffectEvent, useRef, type ComponentRef, type ReactNode } from "react";
 import { Platform, Text, View, type TextProps, type TextStyle } from "react-native";
 import { playFromBlock, useNarrationReady, useReadAlongWord } from "@/lib/article-audio";
-import { splitWords, type WordSegment } from "@/lib/read-along";
 
 export const MONOSPACE = Platform.select({ ios: "Menlo", default: "monospace" });
 const ITALIC: TextStyle = { fontFamily: "GoogleSans_400Regular_Italic", fontStyle: "italic" };

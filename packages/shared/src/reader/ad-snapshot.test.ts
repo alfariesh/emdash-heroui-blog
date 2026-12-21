@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { ApiAdSlot } from "@blog/shared";
+import type { ApiAdSlot } from "../api";
 import { AD_REFRESH_LEAD_MS, adRefreshDelay, createAdSnapshot, MAX_AD_LEASE_MS } from "./ad-snapshot.ts";
 
 const serverTime = Date.parse("2026-11-08T05:00:00Z");

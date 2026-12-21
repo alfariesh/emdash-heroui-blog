@@ -1,5 +1,5 @@
 /**
- * @blog/shared — code used by both apps/web (Astro) and apps/mobile (React Native).
+ * @blog/shared — code used by apps/web (Astro), apps/mobile (Expo) and apps/mobile-nitro (NitroUI).
  *
  * Keep this package framework-agnostic: no imports from astro, emdash,
  * react-dom or react-native, and no DOM/Node globals.

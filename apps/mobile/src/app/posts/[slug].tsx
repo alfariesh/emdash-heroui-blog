@@ -1,4 +1,5 @@
 import type { ApiPost, ApiPostSummary } from "@blog/shared";
+import { followScrollTarget, mayFollowScroll, splitWords } from "@blog/shared/reader";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
@@ -55,7 +56,6 @@ import { toggleBookmark, useIsBookmarked } from "@/lib/bookmarks";
 import { BookmarkIcon, ShareIcon } from "@/lib/icons";
 import { postWebUrl } from "@/lib/links";
 import { findCachedSummary, flattenPages, postAudioQuery, postQuery, postsQuery } from "@/lib/queries";
-import { followScrollTarget, mayFollowScroll, splitWords } from "@/lib/read-along";
 import { useReadingPosition } from "@/lib/use-reading-position";
 
 const MAX_HERO_HEIGHT = 520;
